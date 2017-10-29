@@ -51,3 +51,20 @@ sqoop import-all-tables --connect jdbc:mysql://nn01.itversity.com:3306/retail_db
 hadoop fs -tail /user/shubhaprasadsamal/data/sqoop/avro/categories/part-m-00000.avro
 
 
+#### boundary-query with number of mapper:
+
+sqoop import --connect jdbc:mysql://nn01.itversity.com:3306/retail_db --username retail_dba --password itversity --table departments --warehouse-dir /user/shubhaprasadsamal/data/sqoop --boundary-query 'select 2,8 from departments' --m 2
+
+hadoop fs -ls /user/shubhaprasadsamal/data/sqoop/departments
+
+
+#### split-by
+
+* split-by is use full when importing a table which doesn't have primary key. Hence import fails since it expects a filed by which it will splits the data for its boundary condition:
+
+
+sqoop import --connect "jdbc:mysql://nn01.itversity.com:3306/retail_db --username retail_dba --password itversity--table departments --target-dir /user/hive/warehouse/retail_ods.db/departments --split-by department_id 
+
+
+
+
