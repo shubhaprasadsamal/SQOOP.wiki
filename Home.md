@@ -66,5 +66,5 @@ hadoop fs -ls /user/shubhaprasadsamal/data/sqoop/departments
 sqoop import --connect "jdbc:mysql://nn01.itversity.com:3306/retail_db --username retail_dba --password itversity--table departments --target-dir /user/hive/warehouse/retail_ods.db/departments --split-by department_id 
 
 
-
+sqoop import --connect jdbc:mysql://nn01.itversity.com:3306/retail_db --username retail_dba --password itversity --query "select * from categories where \$CONDITIONS" --target-dir /user/shubhaprasadsamal/data/sqoop/import-query/categories --split-by category_id
 
