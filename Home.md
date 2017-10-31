@@ -85,3 +85,18 @@ sqoop import --connect jdbc:mysql://nn01.itversity.com:3306/retail_db --username
 (49|8|MLB
  50|8|NFL
  51|8|NHL)
+
+sqoop import --connect jdbc:mysql://nn01.itversity.com:3306/retail_db --username retail_dba --password itversity --table departments --hive-import --hive-database SSS_Sqoop --fields-terminated-by '|'
+
+6|Outdoors
+7|Fan Shop
+
+-- import-all-tables
+
+sqoop import-all-tables --connect jdbc:mysql://nn01.itversity.com:3306/retail_db --username retail_dba --password itversity --hive-import --hive-database SSS_Sqoop --fields-terminated-by '|'
+
+
+#### Incremental Load/Incremental Import: (Haven't tried)
+
+
+sqoop import --connect jdbc:mysql://nn01.itversity.com:3306/retail_db --username retail_dba --password itversity --table departments --hive-import --hive-table sss_sqoop.departments --check-columns "department_id" --incremental append --last-value 7 
