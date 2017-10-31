@@ -106,3 +106,9 @@ sqoop import-all-tables --connect jdbc:mysql://nn01.itversity.com:3306/retail_db
 
 
 sqoop import --connect jdbc:mysql://nn01.itversity.com:3306/retail_db --username retail_dba --password itversity --table departments --hive-import --hive-table sss_sqoop.departments --check-columns "department_id" --incremental append --last-value 7 
+
+
+
+### Sqoop EXPORT:
+
+
