@@ -112,3 +112,4 @@ sqoop import --connect jdbc:mysql://nn01.itversity.com:3306/retail_db --username
 ### Sqoop EXPORT:
 
 
+*Lets say we want to export the data from Hive/HDFS location to MySQL, then we have to create the table structure first under MySQL and then we have to export*
