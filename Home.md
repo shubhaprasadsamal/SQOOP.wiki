@@ -1,6 +1,6 @@
 Welcome to the SQOOP wiki!
 
-### Sqoop:
+### Sqoop import to HDFS:
 
 
 sqoop list-databases --connect jdbc:mysql://nn01.itversity.com:3306 --username retail_dba --password itversity
@@ -68,3 +68,20 @@ sqoop import --connect "jdbc:mysql://nn01.itversity.com:3306/retail_db --usernam
 
 sqoop import --connect jdbc:mysql://nn01.itversity.com:3306/retail_db --username retail_dba --password itversity --query "select * from categories where \$CONDITIONS" --target-dir /user/shubhaprasadsamal/data/sqoop/import-query/categories --split-by category_id
 
+
+### Sqoop Import to HIVE Databes:
+
+
+sqoop import --connect jdbc:mysql://nn01.itversity.com:3306/retail_db --username retail_dba --password itversity --table departments --hive-import --hive-database SSS_Sqoop
+
+* This will store the data in hive table with default delimeter i.e.
+(6<unrecognized symbol>Outdoors
+ 7<unrecognized symbol>Fan Shop)
+
+
+sqoop import --connect jdbc:mysql://nn01.itversity.com:3306/retail_db --username retail_dba --password itversity --table categories --hive-import --hive-database SSS_Sqoop --fields-terminated-by '|' --lines-terminated-by '\n'
+
+* This will store the data in hive table with '|' delimeter i.e.
+(49|8|MLB
+ 50|8|NFL
+ 51|8|NHL)
