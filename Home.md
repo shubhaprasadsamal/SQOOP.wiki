@@ -12,6 +12,7 @@ sqoop eval --connect jdbc:mysql://nn01.itversity.com:3306/retail_db --username r
 
 #### target-dir:
 
+ *Target-dir command will just place the meta data files under the given directory
 
 sqoop import --connect jdbc:mysql://nn01.itversity.com:3306/retail_db --username retail_dba --password itversity --table categories --target-dir /user/shubhaprasadsamal/data/sqoop/categories
 
@@ -20,6 +21,7 @@ hadoop fs -ls /user/shubhaprasadsamal/data/sqoop/categories/
 
 #### warehouse-dir:
 
+ *warehouse-dir command will create a folder with table name under the given directory path and then place the meta data files under the created folder
 
 sqoop import --connect jdbc:mysql://nn01.itversity.com:3306/retail_db --username retail_dba --password itversity --table orders --warehouse-dir /user/shubhaprasadsamal/data/sqoop/
 
