@@ -1,5 +1,7 @@
 Welcome to the SQOOP wiki!
 
+mysql -h nn01.itversity.com -u retail_dba -p
+
 ### Sqoop import to HDFS:
 
 
