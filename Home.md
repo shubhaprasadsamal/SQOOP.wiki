@@ -25,7 +25,7 @@ hadoop fs -ls /user/shubhaprasadsamal/data/sqoop/categories/
 
  *warehouse-dir command will create a folder with table name under the given directory path and then place the meta data files under the created folder
 
-Incase of import-all-tables, we can't use target-dir, we have to use ware-house-dir.
+Incase of import-all-tables, we can't use --target-dir, we have to use --warehouse-dir.
 
 sqoop import --connect jdbc:mysql://nn01.itversity.com:3306/retail_db --username retail_dba --password itversity --table orders --warehouse-dir /user/shubhaprasadsamal/data/sqoop/
 
